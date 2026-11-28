@@ -1,0 +1,89 @@
+# wordwrap
+
+> 零依赖的按显示宽度换行:中文按 2 列计,组合/零宽字符不拆开。
+> 排版内核来自同系列微库 [cjktable](https://github.com/JAKE1266/cjktable)。
+
+![Python](https://img.shields.io/badge/python-3.9%2B-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
+![Dependencies](https://img.shields.io/badge/dependencies-cjktable%20%28self--built%29-blue)
+![Tests](https://img.shields.io/badge/tests-9%20passing-success)
+
+## ✨ 特性
+
+- 🈶 **CJK 正确**:中文/全角按 2 列计宽,组合符号与零宽字符跟随基字符
+- ✂️ **智能断行**:空白处优先断行;无空格(连续中文)按列宽硬切;超宽单词硬切
+- 🚰 **管道友好**:文件缺省读标准输入;`--columns` 控制宽度;`--json` 结构化输出
+- 🧩 **薄壳设计**:排版内核在 cjktable(54 测试),本仓库 CLI 9 个端到端测试
+- 🔁 **生态联动**:`csvq | wordwrap`、`difftool | wordwrap` 均可管道串联
+
+## 📦 安装
+
+```bash
+git clone https://github.com/JAKE1266/wordwrap.git
+cd wordwrap
+python -m wordwrap --help    # 克隆即用
+
+pip install .                # 或安装为命令(获得 wordwrap 命令)
+```
+
+> 依赖同系列微库 [cjktable](https://github.com/JAKE1266/cjktable)
+> (纯标准库实现);单独克隆本仓库时,请把它放到与 `wordwrap` 平级的目录,
+> 或 `pip install` 后运行。
+
+## 🚀 快速上手
+
+```bash
+wordwrap 文章.txt --columns 40
+some_command | wordwrap --columns 30
+wordwrap 文章.txt --columns 20 --json
+```
+
+### 效果预览
+
+```
+$ printf 'hello 中文 world,这是一段用于演示的文本' | wordwrap --columns 20
+hello 中文
+world,这是一段
+用于演示的文本
+```
+
+## ❓ 常见问题
+
+**Q: 中文为什么不会被切成两半?**
+切分以「不可分割单元」为单位:基字符 + 其后跟随的组合/零宽符号被视为整体,
+宽度合计后按列宽放置。
+
+**Q: 显式换行会保留吗?**
+会。`\n` 视为强制换行,空行也原样保留。
+
+**Q: 想发布到 PyPI?**
+`wordwrap` 是占位名,发布前请在 `pyproject.toml` 换一个未被占用的名字。
+
+## 📁 项目结构
+
+```
+wordwrap/
+├── .github/workflows/ci.yml   # CI:三系统 × Python 3.9-3.13(混排冒烟)
+├── src/wordwrap/cli.py        # 命令行入口(薄壳)
+├── tests/                     # 9 个端到端测试
+└── pyproject.toml             # 依赖:cjktable(自研)
+```
+
+## 🧪 开发与测试
+
+```bash
+PYTHONPATH="src;../cjktable/src" python -m unittest discover -s tests -v
+```
+
+## 🗺 路线图
+
+- [ ] `--hard` 纯字符级硬切模式
+- [ ] 首行缩进选项
+
+## 📄 许可证
+
+[MIT](LICENSE) —— 可自由使用、修改与分发。
+
+---
+
+*同系列项目:[PyToolBox](https://github.com/JAKE1266/py-toolbox) · [CashBook](https://github.com/JAKE1266/cashbook) · [gitdash](https://github.com/JAKE1266/gitdash) · [DevBox](https://github.com/JAKE1266/devbox) · [csvq](https://github.com/JAKE1266/csvq) · [cjktable](https://github.com/JAKE1266/cjktable) · [duviz](https://github.com/JAKE1266/duviz) · [httpoke](https://github.com/JAKE1266/httpoke) · [mdown](https://github.com/JAKE1266/mdown) · [msite](https://github.com/JAKE1266/msite) · [crony](https://github.com/JAKE1266/crony) · [pomo](https://github.com/JAKE1266/pomo) · [termplot](https://github.com/JAKE1266/termplot) · [filewatch](https://github.com/JAKE1266/filewatch) · [packpeek](https://github.com/JAKE1266/packpeek) · [statline](https://github.com/JAKE1266/statline) · [difftool](https://github.com/JAKE1266/difftool) · [wordfreq](https://github.com/JAKE1266/wordfreq) · [hexview](https://github.com/JAKE1266/hexview) · [quicktodo](https://github.com/JAKE1266/quicktodo) · [envcheck](https://github.com/JAKE1266/envcheck) · [ipcalc](https://github.com/JAKE1266/ipcalc) · [quickjournal](https://github.com/JAKE1266/quickjournal) · [csv2md](https://github.com/JAKE1266/csv2md) · [namecase](https://github.com/JAKE1266/namecase) · [dirsinc](https://github.com/JAKE1266/dirsinc) · [stopwatch](https://github.com/JAKE1266/stopwatch)*
