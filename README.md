@@ -1,19 +1,19 @@
 # wordwrap
 
 > 零依赖的按显示宽度换行:中文按 2 列计,组合/零宽字符不拆开。
-> 排版内核来自同系列微库 [cjktable](https://github.com/JAKE1266/cjktable)。
+> 排版内核内嵌自同系列微库 [cjktable](https://github.com/JAKE1266/cjktable),安装即用。
 
 ![Python](https://img.shields.io/badge/python-3.9%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
-![Dependencies](https://img.shields.io/badge/dependencies-cjktable%20%28self--built%29-blue)
-![Tests](https://img.shields.io/badge/tests-9%20passing-success)
+![Dependencies](https://img.shields.io/badge/dependencies-0%20%28cjktable%20vendored%29-brightgreen)
+![Tests](https://img.shields.io/badge/tests-10%20passing-success)
 
 ## ✨ 特性
 
 - 🈶 **CJK 正确**:中文/全角按 2 列计宽,组合符号与零宽字符跟随基字符
 - ✂️ **智能断行**:空白处优先断行;无空格(连续中文)按列宽硬切;超宽单词硬切
 - 🚰 **管道友好**:文件缺省读标准输入;`--columns` 控制宽度;`--json` 结构化输出
-- 🧩 **薄壳设计**:排版内核在 cjktable(54 测试),本仓库 CLI 9 个端到端测试
+- 🧩 **薄壳设计**:排版内核内嵌自 cjktable(54 测试),本仓库 CLI 10 个端到端测试
 - 🔁 **生态联动**:`csvq | wordwrap`、`difftool | wordwrap` 均可管道串联
 
 ## 📦 安装
@@ -26,9 +26,8 @@ python -m wordwrap --help    # 克隆即用
 pip install .                # 或安装为命令(获得 wordwrap 命令)
 ```
 
-> 依赖同系列微库 [cjktable](https://github.com/JAKE1266/cjktable)
-> (纯标准库实现);单独克隆本仓库时,请把它放到与 `wordwrap` 平级的目录,
-> 或 `pip install` 后运行。
+> 零依赖:同系列微库 [cjktable](https://github.com/JAKE1266/cjktable)(纯标准库实现)
+> 已内嵌到 `wordwrap/_vendor/`,克隆即用、安装即用。
 
 ## 🚀 快速上手
 
@@ -63,16 +62,17 @@ world,这是一段
 
 ```
 wordwrap/
-├── .github/workflows/ci.yml   # CI:三系统 × Python 3.9-3.13(混排冒烟)
+├── .github/workflows/ci.yml   # CI:构建真实 wheel,三系统 × Python 3.9-3.13 离线安装验证
 ├── src/wordwrap/cli.py        # 命令行入口(薄壳)
-├── tests/                     # 9 个端到端测试
-└── pyproject.toml             # 依赖:cjktable(自研)
+├── src/wordwrap/_vendor/      # 内嵌的 cjktable 排版内核(随包安装,含许可证)
+├── tests/                     # 10 个端到端测试 + 已安装冒烟脚本
+└── pyproject.toml             # 零依赖
 ```
 
 ## 🧪 开发与测试
 
 ```bash
-PYTHONPATH="src;../cjktable/src" python -m unittest discover -s tests -v
+PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
 ## 🗺 路线图

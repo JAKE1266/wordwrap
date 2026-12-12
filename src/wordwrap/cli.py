@@ -1,4 +1,4 @@
-"""wordwrap 命令行入口(排版内核来自同系列微库 cjktable)。
+"""wordwrap 命令行入口(排版内核内嵌自同系列微库 cjktable,见 ``_vendor``)。
 
 ::
 
@@ -13,9 +13,8 @@ import json
 import sys
 from pathlib import Path
 
-from cjktable import wrap
-
 from . import __version__
+from ._vendor.cjktable import wrap
 
 
 def wrap_text(text: str, columns: int) -> list:
@@ -52,7 +51,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="wordwrap",
         description="wordwrap —— 零依赖的按显示宽度换行:"
-                    "中文按 2 列计、组合字符不拆开(内核 cjktable)",
+                    "中文按 2 列计、组合字符不拆开(内嵌 cjktable 内核)",
     )
     parser.add_argument("--version", action="version", version=f"wordwrap {__version__}")
     parser.add_argument("file", nargs="?", default=None,
@@ -63,7 +62,16 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _configure_standard_streams() -> None:
+    """旧编码控制台(如 cp1252)下保证中文正常输出。"""
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            reconfigure(encoding="utf-8", errors="replace")
+
+
 def main(argv=None) -> int:
+    _configure_standard_streams()
     parser = build_parser()
     args = parser.parse_args(argv)
     if args.columns < 1:

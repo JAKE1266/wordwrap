@@ -3,12 +3,15 @@
 import contextlib
 import io
 import json
+import os
+import subprocess
 import sys
 import tempfile
 import unittest
+
 from pathlib import Path
 
-from cjktable import width as display_width
+from wordwrap._vendor.cjktable import width as display_width
 from wordwrap.cli import main
 
 
@@ -77,6 +80,21 @@ class CliTest(unittest.TestCase):
         code, _, err = self.run_cli("--columns", "0", stdin="x")
         self.assertEqual(code, 1)
         self.assertIn("至少为 1", err)
+
+
+class ConsoleEncodingTest(unittest.TestCase):
+    def test_chinese_output_under_cp1252_console(self):
+        """英文 Windows(cp1252)控制台下,中文按 UTF-8 输出且不崩溃。"""
+        env = {**os.environ, "PYTHONIOENCODING": "cp1252", "PYTHONUTF8": "0",
+               "PYTHONPATH": str(Path(__file__).resolve().parents[1] / "src")}
+
+        result = subprocess.run(
+            [sys.executable, "-m", "wordwrap", "--columns", "0"],
+            capture_output=True, env=env)
+        self.assertEqual(result.returncode, 1,
+                         result.stderr.decode("utf-8", "replace"))
+        self.assertIn("至少为 1", result.stderr.decode("utf-8"))
+
 
 
 if __name__ == "__main__":

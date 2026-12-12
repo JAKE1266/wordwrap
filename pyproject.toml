@@ -5,13 +5,10 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "wordwrap"
 version = "1.0.0"
-description = "wordwrap —— 零依赖的按显示宽度换行命令行工具:中文按 2 列计、组合字符不拆开(内核为同系列 cjktable)"
+description = "wordwrap —— 零依赖的按显示宽度换行命令行工具:中文按 2 列计、组合字符不拆开(内嵌同系列 cjktable 内核)"
 readme = "README.md"
 requires-python = ">=3.9"
-dependencies = [
-    # 自研终端排版微库(显示宽度/换行内核),与项目集共同维护
-    "cjktable @ git+https://github.com/JAKE1266/cjktable.git",
-]
+dependencies = []  # 零依赖:cjktable 排版内核已内嵌在 wordwrap/_vendor 下
 license = { text = "MIT" }
 authors = [{ name = "JAKE1266" }]
 keywords = ["wrap", "text", "cjk", "terminal", "cli"]
@@ -41,3 +38,6 @@ wordwrap = "wordwrap.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"wordwrap._vendor.cjktable" = ["LICENSE"]
