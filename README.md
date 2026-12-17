@@ -1,3 +1,5 @@
+> **已并入 [pykit](https://github.com/JAKE1266/pykit)，请使用 pykit wordwrap** — 本仓库保留为历史参考。
+
 # wordwrap
 
 > 零依赖的按显示宽度换行:中文按 2 列计,组合/零宽字符不拆开。
